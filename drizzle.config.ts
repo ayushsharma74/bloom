@@ -2,10 +2,11 @@ import "dotenv/config"
 import { defineConfig } from "drizzle-kit";
 
 export default defineConfig({
-    dialect: "sqlite",
+    dialect: "turso",
     schema: "./db/schema.ts",
     out: './drizzle',
     dbCredentials: {
-        url: process.env.DB_FILE_NAME!,
+        url: process.env.TURSO_DATABASE_URL!,
+        authToken: process.env.TURSO_AUTH_TOKEN,
     }
 });
